@@ -86,7 +86,12 @@ CREATE TABLE IF NOT EXISTS PRODUCTO (
     precio      REAL    NOT NULL
                         CHECK (precio >= 0),
     stock       INTEGER NOT NULL
-                        CHECK (stock >= 0) 
+                        CHECK (stock >= 0),
+    categoria   TEXT    NOT NULL
+                        DEFAULT 'general',
+    imagen      TEXT    NOT NULL
+                        DEFAULT '',
+    detalles    TEXT
 );
 
 
