@@ -9,7 +9,10 @@ import {
 
 import type { Route } from "./+types/root";
 import "bootstrap/dist/css/bootstrap.min.css";
-import "./app.css";
+import "~/styles.css";
+import { AuthModals } from "~/components/AuthModals/AuthModals";
+import { Footer } from "~/components/Footer/Footer";
+import { Navbar } from "~/components/Navbar/Navbar";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -20,22 +23,29 @@ export const links: Route.LinksFunction = () => [
   },
   {
     rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
+    href: "https://fonts.googleapis.com/css2?family=Danfo&family=Montserrat:wght@400;500;600;700&display=swap",
+  },
+  {
+    rel: "stylesheet",
+    href: "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css",
   },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="es">
       <head>
         <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <Meta />
         <Links />
       </head>
       <body>
+        <Navbar />
         {children}
-        {/* JS de Bootstrap: necesario para navbar colapsable, dropdowns, etc. */}
+        <Footer />
+        <AuthModals />
+        {/* JS de Bootstrap: necesario para navbar colapsable, dropdowns, modales y carrusel */}
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" />
         <ScrollRestoration />
         <Scripts />
