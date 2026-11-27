@@ -9,6 +9,9 @@ dist/
 .env
 server/.env
 
+# Mockups locales (solo HTML/CSS/JS, no se suben al repo)
+mockups/
+
 # Logs y sistema
 *.log
 .DS_Store
