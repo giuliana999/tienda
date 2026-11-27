@@ -1,7 +1,13 @@
+import { useEffect, useState } from "react";
 import type { Route } from "./+types/home";
+import { obtenerProductos } from "~/api/productos";
+import type { ProductoApi } from "~/api/productos";
+import { Cargando } from "~/components/Cargando/Cargando";
 import { HeroCarousel } from "~/components/HeroCarousel/HeroCarousel";
 import { ProductGrid } from "~/components/ProductGrid/ProductGrid";
-import { productosDestacados } from "~/data/productos";
+
+// "Más buscados" muestra los productos de esta categoría.
+const CATEGORIA_DESTACADOS = "cajoneras";
 
 const SLIDES = [
   { src: "/img/hero.jpg", alt: "Muebles de carpintería y diseño" },
@@ -17,6 +23,15 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function Home() {
+  const [productos, setProductos] = useState<ProductoApi[] | null>(null);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    obtenerProductos(CATEGORIA_DESTACADOS)
+      .then(setProductos)
+      .catch(() => setError(true));
+  }, []);
+
   return (
     <main>
       <section className="container my-4">
@@ -25,7 +40,18 @@ export default function Home() {
 
       <section className="container text-center my-5">
         <h2 className="mb-4 fw-bold">Más buscados</h2>
-        <ProductGrid productos={productosDestacados()} />
+
+        {error && (
+          <div className="alert alert-danger" role="alert">
+            No se pudieron cargar los productos. ¿Está corriendo el backend?
+          </div>
+        )}
+
+        {!error && !productos && <Cargando />}
+
+        {!error && productos && (
+          <ProductGrid productos={productos} />
+        )}
       </section>
     </main>
   );

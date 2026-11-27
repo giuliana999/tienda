@@ -1,5 +1,5 @@
-import type { Producto } from "~/data/productos";
+import type { ProductoApi } from "~/api/productos";
 
 export interface ProductCardProps {
-  producto: Producto;
+  producto: ProductoApi;
 }

@@ -1,5 +1,5 @@
-import type { Producto } from "~/data/productos";
+import type { ProductoApi } from "~/api/productos";
 
 export interface ProductGridProps {
-  productos: Producto[];
+  productos: ProductoApi[];
 }
