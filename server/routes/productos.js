@@ -3,10 +3,21 @@ import { db } from "../db.js";
 
 export const productosRouter = Router();
 
-productosRouter.get("/", (_req, res) => {
-  const productos = db
-    .prepare("SELECT * FROM PRODUCTO ORDER BY id_producto DESC")
-    .all();
+productosRouter.get("/", (req, res) => {
+  const { categoria } = req.query;
+
+  const filas = categoria
+    ? db
+        .prepare("SELECT * FROM PRODUCTO WHERE categoria = ? ORDER BY id_producto DESC")
+        .all(String(categoria))
+    : db.prepare("SELECT * FROM PRODUCTO ORDER BY id_producto DESC").all();
+
+  // `detalles` se guarda como texto JSON; se entrega ya parseado.
+  const productos = filas.map((fila) => ({
+    ...fila,
+    detalles: fila.detalles ? JSON.parse(fila.detalles) : null,
+  }));
+
   res.json(productos);
 });
 
@@ -23,7 +34,7 @@ productosRouter.get("/:id", (req, res) => {
 
 // Devuelve un mensaje de error si los datos no son válidos, o null si está ok.
 function validarProducto(body) {
-  const { nombre, precio, stock } = body ?? {};
+  const { nombre, precio, stock, categoria } = body ?? {};
   if (typeof nombre !== "string" || !nombre.trim()) {
     return "El nombre es obligatorio";
   }
@@ -32,6 +43,9 @@ function validarProducto(body) {
   }
   if (!Number.isInteger(stock) || stock < 0) {
     return "El stock debe ser un entero mayor o igual a 0";
+  }
+  if (categoria !== undefined && (typeof categoria !== "string" || !categoria.trim())) {
+    return "La categoría debe ser un texto no vacío";
   }
   return null;
 }
@@ -42,12 +56,12 @@ productosRouter.post("/", (req, res) => {
     return res.status(400).json({ error });
   }
 
-  const { nombre, descripcion = null, precio, stock } = req.body;
+  const { nombre, descripcion = null, precio, stock, categoria = "general" } = req.body;
   const result = db
     .prepare(
-      "INSERT INTO PRODUCTO (nombre, descripcion, precio, stock) VALUES (?, ?, ?, ?)"
+      "INSERT INTO PRODUCTO (nombre, descripcion, precio, stock, categoria) VALUES (?, ?, ?, ?, ?)"
     )
-    .run(nombre.trim(), descripcion, precio, stock);
+    .run(nombre.trim(), descripcion, precio, stock, categoria.trim());
 
   const producto = db
     .prepare("SELECT * FROM PRODUCTO WHERE id_producto = ?")
@@ -70,10 +84,10 @@ productosRouter.put("/:id", (req, res) => {
     return res.status(400).json({ error });
   }
 
-  const { nombre, descripcion = null, precio, stock } = req.body;
+  const { nombre, descripcion = null, precio, stock, categoria = "general" } = req.body;
   db.prepare(
-    "UPDATE PRODUCTO SET nombre = ?, descripcion = ?, precio = ?, stock = ? WHERE id_producto = ?"
-  ).run(nombre.trim(), descripcion, precio, stock, existente.id_producto);
+    "UPDATE PRODUCTO SET nombre = ?, descripcion = ?, precio = ?, stock = ?, categoria = ? WHERE id_producto = ?"
+  ).run(nombre.trim(), descripcion, precio, stock, categoria.trim(), existente.id_producto);
 
   const producto = db
     .prepare("SELECT * FROM PRODUCTO WHERE id_producto = ?")

@@ -7,14 +7,14 @@ export function ProductGrid({ productos }: ProductGridProps) {
     <>
       <div className="row g-4">
         {productos.map((producto) => (
-          <div className="col-12 col-md-4" key={producto.id}>
+          <div className="col-12 col-md-4" key={producto.id_producto}>
             <ProductCard producto={producto} />
           </div>
         ))}
       </div>
 
       {productos.map((producto) => (
-        <ProductDetailsModal key={producto.id} producto={producto} />
+        <ProductDetailsModal key={producto.id_producto} producto={producto} />
       ))}
     </>
   );
