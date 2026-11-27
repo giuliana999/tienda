@@ -1,0 +1,14 @@
+# Dependencias
+node_modules/
+
+# Builds
+client/build/
+dist/
+
+# Entorno
+.env
+server/.env
+
+# Logs y sistema
+*.log
+.DS_Store
