@@ -1,3 +1,3 @@
 export function formatearPrecio(precio: number): string {
-  return `$${precio.toLocaleString("es-AR")}`;
+  return `$ ${precio.toLocaleString("es-AR")}`;
 }
