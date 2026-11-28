@@ -40,7 +40,8 @@ export function Footer() {
 
           <div className="col-12 col-md-4 text-md-end">
             <p className="small text-secondary mb-0">
-              &copy; 2024 Alto Mueble. Todos los derechos reservados.
+              &copy; {new Date().getFullYear()} Alto Mueble. Todos los derechos
+              reservados.
             </p>
           </div>
         </div>

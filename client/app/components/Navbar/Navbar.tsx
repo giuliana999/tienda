@@ -1,12 +1,18 @@
 import { Link, NavLink, useLocation } from "react-router";
 import { CATEGORIAS } from "~/data/categorias";
+import { useCarrito } from "~/context/CarritoContext";
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   `nav-link${isActive ? " active" : ""}`;
 
 export function Navbar() {
   const { pathname } = useLocation();
+  const { cantidadTotal } = useCarrito();
   const enCategorias = pathname.startsWith("/categorias");
+  const etiquetaCarrito =
+    cantidadTotal > 0
+      ? `Carrito, ${cantidadTotal} producto${cantidadTotal === 1 ? "" : "s"}`
+      : "Carrito vacío";
 
   return (
     <header>
@@ -90,6 +96,18 @@ export function Navbar() {
               >
                 Registrarse
               </button>
+              <NavLink
+                to="/carrito"
+                className={({ isActive }) =>
+                  `btn-carrito${isActive ? " activo" : ""}`
+                }
+                aria-label={etiquetaCarrito}
+              >
+                <i className="bi bi-cart3" />
+                <span className="badge-carrito" aria-hidden="true">
+                  {cantidadTotal > 0 ? cantidadTotal : ""}
+                </span>
+              </NavLink>
             </div>
           </div>
         </div>
