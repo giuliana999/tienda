@@ -29,7 +29,11 @@ productosRouter.get("/:id", (req, res) => {
   if (!producto) {
     return res.status(404).json({ error: "Producto no encontrado" });
   }
-  res.json(producto);
+
+  res.json({
+    ...producto,
+    detalles: producto.detalles ? JSON.parse(producto.detalles) : null,
+  });
 });
 
 // Devuelve un mensaje de error si los datos no son válidos, o null si está ok.

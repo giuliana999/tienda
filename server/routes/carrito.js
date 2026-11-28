@@ -30,7 +30,8 @@ function obtenerDetalles(id_carrito) {
   return db
     .prepare(
       `SELECT d.id_detalle, d.id_producto, d.cantidad,
-              p.nombre, p.precio, (d.cantidad * p.precio) AS subtotal
+              p.nombre, p.precio, p.imagen, p.stock, p.categoria,
+              (d.cantidad * p.precio) AS subtotal
        FROM DETALLE_CARRITO d
        JOIN PRODUCTO p ON p.id_producto = d.id_producto
        WHERE d.id_carrito = ?

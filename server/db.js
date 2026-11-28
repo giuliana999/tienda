@@ -10,3 +10,12 @@ const DB_PATH = process.env.DB_PATH ?? path.join(__dirname, "tienda.db");
 export const db = new DatabaseSync(DB_PATH);
 
 db.exec("PRAGMA foreign_keys = ON;");
+
+// Aseguramos las columnas dni y celular en USUARIO para compras sin login.
+const columnasUsuario = db.prepare("PRAGMA table_info(USUARIO)").all().map((c) => c.name);
+if (!columnasUsuario.includes("dni")) {
+  db.exec("ALTER TABLE USUARIO ADD COLUMN dni TEXT NOT NULL DEFAULT '';");
+}
+if (!columnasUsuario.includes("celular")) {
+  db.exec("ALTER TABLE USUARIO ADD COLUMN celular TEXT NOT NULL DEFAULT '';");
+}
