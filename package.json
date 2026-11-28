@@ -9,6 +9,6 @@
     "start": "npm run start --prefix server"
   },
   "devDependencies": {
-    "concurrently": "^9.3.0"
+    "concurrently": "^10.0.7"
   }
 }
