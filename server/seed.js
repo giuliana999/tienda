@@ -84,7 +84,7 @@ const PRODUCTOS = [
     precio: 58000,
     stock: 8,
     categoria: "sillas",
-    imagen: "/img/sillas.jpg",
+    imagen: "/img/sillas-nordicas-x2.jpg",
     detalles: detalles([
       ["Material", "Madera de paraíso y polipropileno de alta densidad."],
       ["Medidas", "47 cm x 82 cm x 53 cm."],
@@ -101,7 +101,7 @@ const PRODUCTOS = [
     precio: 24500,
     stock: 15,
     categoria: "sillas",
-    imagen: "/img/sillas.jpg",
+    imagen: "/img/banqueta-alta-pino.jpg",
     detalles: detalles([
       [
         "Material",
@@ -138,7 +138,7 @@ const PRODUCTOS = [
     precio: 115000,
     stock: 4,
     categoria: "racks",
-    imagen: "/img/rack-tv.webp",
+    imagen: "/img/rack-tv-industrial-65.jpg",
     detalles: detalles([
       [
         "Material",
@@ -158,7 +158,7 @@ const PRODUCTOS = [
     precio: 64000,
     stock: 5,
     categoria: "racks",
-    imagen: "/img/rack-tv.webp",
+    imagen: "/img/mesa-tv-compacta-43.jpg",
     detalles: detalles([
       ["Material", "Melamina blanca resistente a rayones y humedad suave."],
       ["Medidas", "110 cm (largo) x 50 cm (alto) x 35 cm (profundidad)."],
@@ -186,7 +186,7 @@ const PRODUCTOS = [
     precio: 48000,
     stock: 5,
     categoria: "puertas",
-    imagen: "/img/puertas.jpg",
+    imagen: "/img/puerta-placa-interior.jpg",
     detalles: detalles([
       ["Material", "Enchapada en cedrillo o MDF listo para pintar."],
       ["Medidas", "70 cm x 200 cm (medida de hoja estándar)."],
@@ -200,7 +200,7 @@ const PRODUCTOS = [
     precio: 98000,
     stock: 4,
     categoria: "puertas",
-    imagen: "/img/puertas.jpg",
+    imagen: "/img/puerta-granero-corrediza.jpg",
     detalles: detalles([
       [
         "Material",
@@ -213,19 +213,127 @@ const PRODUCTOS = [
       ],
     ]),
   },
+  {
+    nombre: "Ropero 2 Puertas Corredizas",
+    descripcion:
+      "Ropero amplio de líneas modernas con puertas corredizas sobre riel de aluminio, barral para perchas y estantes internos.",
+    precio: 185000,
+    stock: 4,
+    categoria: "roperos",
+    imagen: "/img/ropero.webp",
+    detalles: detalles([
+      ["Material", "Melamina 18mm con tapacantos de PVC reforzado."],
+      ["Medidas", "150 cm (ancho) x 200 cm (alto) x 58 cm (profundidad)."],
+      [
+        "Distribución",
+        "Barral metálico reforzado, baulera superior y 4 estantes regulables.",
+      ],
+    ]),
+  },
+  {
+    nombre: "Placard 4 Puertas con Cajones",
+    descripcion:
+      "Placard familiar de gran capacidad con 4 puertas batientes y 3 cajones inferiores con correderas metálicas.",
+    precio: 220000,
+    stock: 3,
+    categoria: "roperos",
+    imagen: "/img/placard-4-puertas.jpg",
+    detalles: detalles([
+      ["Material", "Melamina de alta densidad con acabado simil madera y blanco."],
+      ["Medidas", "180 cm (ancho) x 210 cm (alto) x 55 cm (profundidad)."],
+      [
+        "Detalles",
+        "Bisagras metálicas cazoleta, 3 cajones amplios y doble espacio de colgado.",
+      ],
+    ]),
+  },
+  {
+    nombre: "Ropero Juvenil Compacto",
+    descripcion:
+      "Diseño funcional ideal para dormitorios juveniles o espacios reducidos. Combina colgado, estantes y zapatero inferior.",
+    precio: 135000,
+    stock: 6,
+    categoria: "roperos",
+    imagen: "/img/ropero-juvenil-compacto.jpg",
+    detalles: detalles([
+      ["Material", "MDP 15mm revestido en melamina blanca lavable."],
+      ["Medidas", "100 cm (ancho) x 190 cm (alto) x 50 cm (profundidad)."],
+      [
+        "Detalles",
+        "2 puertas batientes con tiradores ergonómicos y 2 cajones inferiores.",
+      ],
+    ]),
+  },
+  {
+    nombre: "Chifonier 5 Cajones Alto",
+    descripcion:
+      "Chifonier angosto y vertical pensado para aprovechar al máximo el espacio en dormitorios o vestidores.",
+    precio: 74000,
+    stock: 6,
+    categoria: "cajoneras",
+    imagen: "/img/chifonier-5-cajones.jpg",
+    detalles: detalles([
+      ["Material", "Melamina 18mm con terminación mate antihuella."],
+      ["Medidas", "55 cm (ancho) x 115 cm (alto) x 42 cm (profundidad)."],
+      [
+        "Detalles",
+        "5 cajones profundos con guías telescópicas y patas niveladoras.",
+      ],
+    ]),
+  },
+  {
+    nombre: "Mesa de Luz 2 Cajones",
+    descripcion:
+      "Mesa de luz moderna de estilo minimalista con 2 cajones y bandeja superior ideal para lámpara y objetos personales.",
+    precio: 36000,
+    stock: 12,
+    categoria: "cajoneras",
+    imagen: "/img/mesa-luz-2-cajones.jpg",
+    detalles: detalles([
+      ["Material", "Melamina blanca combinada con detalles en madera natural."],
+      ["Medidas", "45 cm (ancho) x 58 cm (alto) x 38 cm (profundidad)."],
+      [
+        "Detalles",
+        "Correderas metálicas silenciosas y base elevada para fácil limpieza.",
+      ],
+    ]),
+  },
+  {
+    nombre: "Cómoda Doble 6 Cajones",
+    descripcion:
+      "Cómoda amplia de doble columna con 6 cajones espaciosos. Perfecta como mueble principal de guardado en el dormitorio.",
+    precio: 94000,
+    stock: 5,
+    categoria: "cajoneras",
+    imagen: "/img/comoda-doble-6-cajones.jpg",
+    detalles: detalles([
+      ["Material", "Melamina 18mm con tapa superior reforzada de 25mm."],
+      ["Medidas", "120 cm (ancho) x 82 cm (alto) x 45 cm (profundidad)."],
+      [
+        "Detalles",
+        "6 cajones simétricos con correderas reforzadas y fondo encastrado.",
+      ],
+    ]),
+  },
 ];
 
-const productosCount = db.prepare("SELECT COUNT(*) AS n FROM PRODUCTO").get();
-if (productosCount.n > 0) {
-  console.log("Ya hay productos cargados, no se vuelve a sembrar.");
-} else {
-  const insertar = db.prepare(
-    "INSERT INTO PRODUCTO (nombre, descripcion, precio, stock, categoria, imagen, detalles) VALUES (?, ?, ?, ?, ?, ?, ?)"
-  );
-  for (const p of PRODUCTOS) {
+const existeProducto = db.prepare("SELECT 1 FROM PRODUCTO WHERE nombre = ?");
+const insertar = db.prepare(
+  "INSERT INTO PRODUCTO (nombre, descripcion, precio, stock, categoria, imagen, detalles) VALUES (?, ?, ?, ?, ?, ?, ?)"
+);
+
+let insertados = 0;
+for (const p of PRODUCTOS) {
+  if (!existeProducto.get(p.nombre)) {
     insertar.run(p.nombre, p.descripcion, p.precio, p.stock, p.categoria, p.imagen, p.detalles);
+    insertados++;
   }
-  console.log(`Insertados ${PRODUCTOS.length} productos.`);
+}
+
+if (insertados > 0) {
+  console.log(`Se insertaron ${insertados} productos nuevos.`);
+} else {
+  console.log("Todos los productos del catálogo ya están cargados.");
 }
 
 const DEMO_EMAIL = "demo@carpinteria.com";

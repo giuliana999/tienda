@@ -102,7 +102,12 @@ CREATE TABLE IF NOT EXISTS USUARIO (
     apellido        TEXT    NOT NULL,
     email           TEXT    NOT NULL
                             UNIQUE,
+    dni             TEXT    NOT NULL
+                            DEFAULT '',
+    celular         TEXT    NOT NULL
+                            DEFAULT '',
     contrasena_hash TEXT    NOT NULL
+                            DEFAULT ''
 );
 
 

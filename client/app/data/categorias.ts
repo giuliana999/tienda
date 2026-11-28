@@ -5,6 +5,8 @@ export interface Categoria {
 }
 
 export const CATEGORIAS: Categoria[] = [
+  { slug: "cajoneras", nombre: "Cajoneras", titulo: "Categoría: Cajoneras y Cómodas" },
+  { slug: "roperos", nombre: "Roperos", titulo: "Categoría: Roperos y Placares" },
   { slug: "sillas", nombre: "Sillas", titulo: "Categoría: Sillas y Asientos" },
   { slug: "racks", nombre: "Racks y TV", titulo: "Categoría: Racks y Muebles de TV" },
   { slug: "puertas", nombre: "Puertas", titulo: "Categoría: Puertas y Aberturas" },
