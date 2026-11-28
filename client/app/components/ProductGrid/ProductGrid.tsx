@@ -1,21 +1,14 @@
 import { ProductCard } from "~/components/ProductCard/ProductCard";
-import { ProductDetailsModal } from "~/components/ProductDetailsModal/ProductDetailsModal";
 import type { ProductGridProps } from "./props";
 
 export function ProductGrid({ productos }: ProductGridProps) {
   return (
-    <>
-      <div className="row g-4">
-        {productos.map((producto) => (
-          <div className="col-12 col-md-4" key={producto.id_producto}>
-            <ProductCard producto={producto} />
-          </div>
-        ))}
-      </div>
-
+    <div className="row g-4 text-start">
       {productos.map((producto) => (
-        <ProductDetailsModal key={producto.id_producto} producto={producto} />
+        <div className="col-12 col-sm-6 col-lg-4" key={producto.id_producto}>
+          <ProductCard producto={producto} />
+        </div>
       ))}
-    </>
+    </div>
   );
 }

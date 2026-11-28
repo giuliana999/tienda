@@ -25,3 +25,14 @@ export async function obtenerProductos(categoria?: string): Promise<ProductoApi[
   }
   return res.json();
 }
+
+export async function obtenerProductoPorId(id: string | number): Promise<ProductoApi> {
+  const res = await fetch(`/api/productos/${encodeURIComponent(String(id))}`);
+  if (res.status === 404) {
+    throw new Error("Producto no encontrado");
+  }
+  if (!res.ok) {
+    throw new Error("No se pudo cargar el detalle del producto");
+  }
+  return res.json();
+}
