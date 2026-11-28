@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Route } from "./+types/categoria";
 import { Link, useParams } from "react-router";
 import { obtenerProductos } from "~/api/productos";
@@ -9,6 +9,13 @@ import { Cargando } from "~/components/Cargando/Cargando";
 import { ProductGrid } from "~/components/ProductGrid/ProductGrid";
 
 type Orden = "recientes" | "precio-asc" | "precio-desc" | "nombre";
+
+const OPCIONES_ORDEN: { valor: Orden; etiqueta: string; icono: string }[] = [
+  { valor: "recientes", etiqueta: "Destacados", icono: "bi-stars" },
+  { valor: "precio-asc", etiqueta: "Precio: menor a mayor", icono: "bi-sort-numeric-down" },
+  { valor: "precio-desc", etiqueta: "Precio: mayor a menor", icono: "bi-sort-numeric-up" },
+  { valor: "nombre", etiqueta: "Nombre: A - Z", icono: "bi-sort-alpha-down" },
+];
 
 export function meta({ params }: Route.MetaArgs) {
   const categoria = obtenerCategoria(params.slug);
@@ -29,7 +36,27 @@ export default function Categoria() {
   const [error, setError] = useState(false);
   const [busqueda, setBusqueda] = useState("");
   const [orden, setOrden] = useState<Orden>("recientes");
+  const [ordenAbierto, setOrdenAbierto] = useState(false);
   const [soloConStock, setSoloConStock] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!ordenAbierto) return;
+    function alHacerClicAfuera(e: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setOrdenAbierto(false);
+      }
+    }
+    function alPresionarEscape(e: KeyboardEvent) {
+      if (e.key === "Escape") setOrdenAbierto(false);
+    }
+    document.addEventListener("mousedown", alHacerClicAfuera);
+    document.addEventListener("keydown", alPresionarEscape);
+    return () => {
+      document.removeEventListener("mousedown", alHacerClicAfuera);
+      document.removeEventListener("keydown", alPresionarEscape);
+    };
+  }, [ordenAbierto]);
 
   useEffect(() => {
     if (!categoria) return;
@@ -38,6 +65,7 @@ export default function Categoria() {
     setError(false);
     setBusqueda("");
     setOrden("recientes");
+    setOrdenAbierto(false);
     setSoloConStock(false);
 
     obtenerProductos(categoria.slug)
@@ -132,17 +160,52 @@ export default function Categoria() {
             </div>
 
             <div className="col-sm-6 col-md-4">
-              <select
-                className="form-select select-oscuro"
-                value={orden}
-                onChange={(e) => setOrden(e.target.value as Orden)}
-                aria-label="Ordenar productos"
-              >
-                <option value="recientes">Ordenar: Destacados</option>
-                <option value="precio-asc">Precio: menor a mayor</option>
-                <option value="precio-desc">Precio: mayor a menor</option>
-                <option value="nombre">Nombre: A - Z</option>
-              </select>
+              <div className="dropdown-orden" ref={dropdownRef}>
+                <button
+                  type="button"
+                  className={`dropdown-orden-trigger${ordenAbierto ? " abierto" : ""}`}
+                  onClick={() => setOrdenAbierto((v) => !v)}
+                  aria-haspopup="listbox"
+                  aria-expanded={ordenAbierto}
+                >
+                  <span className="d-flex align-items-center gap-2 text-truncate">
+                    <i className="bi bi-arrow-down-up text-secondary" />
+                    <span className="text-secondary small">Ordenar:</span>
+                    <strong className="text-white fw-semibold text-truncate">
+                      {OPCIONES_ORDEN.find((o) => o.valor === orden)?.etiqueta}
+                    </strong>
+                  </span>
+                  <i
+                    className={`bi bi-chevron-down dropdown-orden-flecha${ordenAbierto ? " rotada" : ""}`}
+                  />
+                </button>
+
+                {ordenAbierto && (
+                  <ul className="dropdown-orden-menu" role="listbox">
+                    {OPCIONES_ORDEN.map((opcion) => {
+                      const activa = opcion.valor === orden;
+                      return (
+                        <li key={opcion.valor} role="option" aria-selected={activa}>
+                          <button
+                            type="button"
+                            className={`dropdown-orden-item${activa ? " activo" : ""}`}
+                            onClick={() => {
+                              setOrden(opcion.valor);
+                              setOrdenAbierto(false);
+                            }}
+                          >
+                            <span className="d-flex align-items-center gap-2">
+                              <i className={`bi ${opcion.icono}`} />
+                              <span>{opcion.etiqueta}</span>
+                            </span>
+                            {activa && <i className="bi bi-check2" />}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
             </div>
 
             <div className="col-sm-6 col-md-3 d-flex justify-content-md-end">

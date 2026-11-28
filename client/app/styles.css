@@ -328,21 +328,96 @@ main {
     background-color: #2a2a2a;
 }
 
-.select-oscuro {
-    background-color: #1b1b1b;
-    border: 1px solid #353535;
-    color: #e6e6e6;
-    border-radius: 8px;
-    padding: 10px 34px 10px 13px;
-    font-size: 0.9rem;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+.dropdown-orden {
+    position: relative;
+    width: 100%;
 }
 
-.select-oscuro:focus {
+.dropdown-orden-trigger {
+    width: 100%;
+    background-color: #1b1b1b;
+    border: 1px solid #303030;
+    color: #e6e6e6;
+    border-radius: 8px;
+    padding: 9px 13px;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dropdown-orden-trigger:hover,
+.dropdown-orden-trigger.abierto {
     background-color: #202020;
     border-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+}
+
+.dropdown-orden-flecha {
+    color: #a0a0a0;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+.dropdown-orden-trigger:hover .dropdown-orden-flecha,
+.dropdown-orden-flecha.rotada {
     color: #ffffff;
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+}
+
+.dropdown-orden-flecha.rotada {
+    transform: rotate(180deg);
+}
+
+.dropdown-orden-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 40;
+    list-style: none;
+    margin: 0;
+    padding: 6px;
+    background-color: #141414;
+    border: 1px solid #2e2e2e;
+    border-radius: 10px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+    animation: alertaEntrada 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.dropdown-orden-item {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-left: 2px solid transparent;
+    border-radius: 7px;
+    color: #cccccc;
+    font-size: 0.88rem;
+    padding: 9px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, padding-left 0.18s ease;
+}
+
+.dropdown-orden-item:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border-left-color: #ffffff;
+    padding-left: 16px;
+}
+
+.dropdown-orden-item.activo {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    font-weight: 600;
+    border-left-color: #ffffff;
 }
 
 .chip-filtro {
