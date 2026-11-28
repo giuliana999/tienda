@@ -10,9 +10,9 @@ import {
 import type { Route } from "./+types/root";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "~/styles.css";
-import { AuthModals } from "~/components/AuthModals/AuthModals";
 import { Footer } from "~/components/Footer/Footer";
 import { Navbar } from "~/components/Navbar/Navbar";
+import { CartProvider } from "~/context/CartContext";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -41,11 +41,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        <Navbar />
-        {children}
-        <Footer />
-        <AuthModals />
-        {/* JS de Bootstrap: necesario para navbar colapsable, dropdowns, modales y carrusel */}
+        <CartProvider>
+          <Navbar />
+          {children}
+          <Footer />
+        </CartProvider>
+        {/* JS de Bootstrap: necesario para navbar colapsable, dropdowns y carrusel */}
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" />
         <ScrollRestoration />
         <Scripts />
@@ -59,15 +60,15 @@ export default function App() {
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-  let message = "Oops!";
-  let details = "An unexpected error occurred.";
+  let message = "¡Ups!";
+  let details = "Ocurrió un error inesperado.";
   let stack: string | undefined;
 
   if (isRouteErrorResponse(error)) {
     message = error.status === 404 ? "404" : "Error";
     details =
       error.status === 404
-        ? "The requested page could not be found."
+        ? "No se encontró la página solicitada."
         : error.statusText || details;
   } else if (import.meta.env.DEV && error && error instanceof Error) {
     details = error.message;
@@ -75,11 +76,11 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   }
 
   return (
-    <main className="container py-4">
+    <main className="container py-5">
       <h1>{message}</h1>
       <p>{details}</p>
       {stack && (
-        <pre className="p-3 border rounded bg-light text-break">
+        <pre className="p-3 border rounded bg-dark text-light text-break">
           <code>{stack}</code>
         </pre>
       )}

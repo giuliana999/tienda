@@ -1,12 +1,23 @@
+import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { CATEGORIAS } from "~/data/categorias";
+import { useCart } from "~/context/CartContext";
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   `nav-link${isActive ? " active" : ""}`;
 
 export function Navbar() {
   const { pathname } = useLocation();
+  const { cantidadTotal } = useCart();
+  const [animarBadge, setAnimarBadge] = useState(false);
   const enCategorias = pathname.startsWith("/categorias");
+
+  useEffect(() => {
+    if (cantidadTotal === 0) return;
+    setAnimarBadge(true);
+    const t = setTimeout(() => setAnimarBadge(false), 450);
+    return () => clearTimeout(t);
+  }, [cantidadTotal]);
 
   return (
     <header>
@@ -23,7 +34,7 @@ export function Navbar() {
             data-bs-target="#navbarContenido"
             aria-controls="navbarContenido"
             aria-expanded="false"
-            aria-label="Toggle navigation"
+            aria-label="Abrir menú de navegación"
           >
             <span className="navbar-toggler-icon" />
           </button>
@@ -74,22 +85,17 @@ export function Navbar() {
             </ul>
 
             <div className="d-flex align-items-center gap-2 mt-2 mt-lg-0">
-              <button
-                type="button"
-                className="btn btn-outline-light btn-nav-auth"
-                data-bs-toggle="modal"
-                data-bs-target="#modal-login"
-              >
-                Iniciar Sesión
-              </button>
-              <button
-                type="button"
-                className="btn btn-agregar btn-nav-auth"
-                data-bs-toggle="modal"
-                data-bs-target="#modal-registro"
-              >
-                Registrarse
-              </button>
+              <Link to="/carrito" className="btn-carrito-nav">
+                <i className="bi bi-bag text-madera" />
+                <span>Carrito</span>
+                {cantidadTotal > 0 && (
+                  <span
+                    className={`carrito-badge-contador${animarBadge ? " pop" : ""}`}
+                  >
+                    {cantidadTotal}
+                  </span>
+                )}
+              </Link>
             </div>
           </div>
         </div>
