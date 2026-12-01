@@ -19,3 +19,7 @@ if (!columnasUsuario.includes("dni")) {
 if (!columnasUsuario.includes("celular")) {
   db.exec("ALTER TABLE USUARIO ADD COLUMN celular TEXT NOT NULL DEFAULT '';");
 }
+
+if (!columnasUsuario.includes("rol")) {
+  db.exec("ALTER TABLE USUARIO ADD COLUMN rol TEXT NOT NULL DEFAULT 'cliente';");
+}

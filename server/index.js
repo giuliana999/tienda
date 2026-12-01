@@ -5,6 +5,7 @@ import { productosRouter } from "./routes/productos.js";
 import { usuariosRouter } from "./routes/usuarios.js";
 import { carritoRouter } from "./routes/carrito.js";
 import { comprasRouter } from "./routes/compras.js";
+import { adminsRouter } from "./routes/admins.js";
 
 const app = express();
 const PORT = process.env.PORT ?? 3001;
@@ -20,6 +21,7 @@ app.use("/api/productos", productosRouter);
 app.use("/api/usuarios", usuariosRouter);
 app.use("/api/carrito", carritoRouter);
 app.use("/api/compras", comprasRouter);
+app.use("/api/admins", adminsRouter);
 
 // Rutas de API desconocidas devuelven 404 en JSON (no HTML).
 app.use("/api", (_req, res) => {
