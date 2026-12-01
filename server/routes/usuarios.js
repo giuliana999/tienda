@@ -5,49 +5,11 @@ import { firmarToken } from "../middleware/auth.js";
 
 export const usuariosRouter = Router();
 
-usuariosRouter.post("/register", async (req, res) => {
-  const { nombre, apellido, email, contrasena } = req.body ?? {};
-
-  if (!nombre?.trim() || !apellido?.trim()) {
-    return res
-      .status(400)
-      .json({ error: "Nombre y apellido son obligatorios" });
-  }
-  if (!email?.trim() || !email.includes("@")) {
-    return res.status(400).json({ error: "Email inválido" });
-  }
-  if (!contrasena || contrasena.length < 6) {
-    return res
-      .status(400)
-      .json({ error: "La contraseña debe tener al menos 6 caracteres" });
-  }
-
-  const emailLimpio = email.trim().toLowerCase();
-  const hash = bcrypt.hashSync(contrasena, 10);
-
-  try {
-    const result = db
-      .prepare(
-        "INSERT INTO USUARIO (nombre, apellido, email, contrasena_hash) VALUES (?, ?, ?, ?)"
-      )
-      .run(nombre.trim(), apellido.trim(), emailLimpio, hash);
-
-    const usuario = {
-      id_usuario: result.lastInsertRowid,
-      nombre: nombre.trim(),
-      apellido: apellido.trim(),
-      email: emailLimpio,
-    };
-
-    res.status(201).json({ usuario, token: firmarToken(usuario) });
-  } catch (err) {
-    if (String(err.message).includes("UNIQUE")) {
-      return res
-        .status(409)
-        .json({ error: "Ese email ya está registrado" });
-    }
-    throw err;
-  }
+// Registro deshabilitado: solo se permite acceso mediante cuentas de administrador.
+usuariosRouter.post("/register", (_req, res) => {
+  return res.status(403).json({
+    error: "El registro público está deshabilitado",
+  });
 });
 
 usuariosRouter.post("/login", (req, res) => {
@@ -67,6 +29,12 @@ usuariosRouter.post("/login", (req, res) => {
     return res
       .status(401)
       .json({ error: "Email o contraseña incorrectos" });
+  }
+
+  if (usuario.rol !== "admin") {
+    return res.status(403).json({
+      error: "Acceso denegado: este login es exclusivo para administradores",
+    });
   }
 
   // Nunca devolvemos el hash al cliente.

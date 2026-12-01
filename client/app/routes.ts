@@ -7,4 +7,5 @@ export default [
   route("carrito", "routes/carrito.tsx"),
   route("ayuda", "routes/ayuda.tsx"),
   route("nosotros", "routes/nosotros.tsx"),
+  route("adminpage", "routes/adminpage.tsx"),
 ] satisfies RouteConfig;
