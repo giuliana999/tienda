@@ -97,14 +97,6 @@ export function Navbar() {
                 )}
               </Link>
             </div>
-
-            <div className="d-flex align-items-center gap-2 mt-2 mt-lg-0 p-2">
-            <Link to="/adminpage" className="btn-carrito-nav" title="Panel de administración">
-              <i className="bi bi-shield-lock text-madera" />
-              <span>Admin</span>
-            </Link>
-
-          </div>
           </div>
         </div>
       </nav>
